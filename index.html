@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carpers - the quiet line between your guests and your team</title>
+<meta name="description" content="Carpers is a QR guest assistant for hotels. Guests scan, ask, order and book from their room. Your team sees it at once. No app, no new hardware.">
+<meta name="theme-color" content="#F4F3EE">
+<meta property="og:title" content="Carpers - QR guest assistant for hotels">
+<meta property="og:description" content="Guests scan, ask, order and book from their room. Your team sees it at once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carpers.online/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4B43'/%3E%3Cpath d='M8 13V8h5M19 8h5v5M24 19v5h-5M13 24H8v-5' fill='none' stroke='%23F4F3EE' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@500;600&family=PT+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F3EE; --paper-2:#ECEAE2; --ink:#18201D; --ink-2:#3A433F; --muted:#6B726E; --line:#DEDCD3;
+    --pine:#1F4B43; --pine-2:#28594F; --pine-3:#143630; --mint:#DCE7E2; --wine:#74213C; --brass:#B08D57;
+    --sans:"Instrument Sans","Noto Sans Georgian",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --serif:"Cormorant Garamond","Noto Serif Georgian",Georgia,serif;
+  }
+  html[lang=ru]{--serif:"Cormorant Garamond","PT Serif",Georgia,serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  .serif{font-family:var(--serif)}
+  .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pine)}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;margin:0;color:var(--ink)}
+  html[lang=ka] h1,html[lang=ka] h2,html[lang=ka] h3{letter-spacing:0;font-weight:600}
+  h1{font-size:clamp(44px,6.4vw,84px);line-height:1}
+  html[lang=ka] h1{font-size:clamp(36px,5vw,64px);line-height:1.12}
+  h2{font-size:clamp(34px,4.2vw,54px);line-height:1.05}
+  html[lang=ka] h2{font-size:clamp(28px,3.4vw,42px);line-height:1.18}
+  h3{font-size:25px;line-height:1.15}
+  html[lang=ka] h3{font-size:21px;line-height:1.3}
+  p{margin:0}
+  .lead{font-size:19px;color:var(--ink-2);max-width:34em}
+  .btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--sans);padding:14px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--pine);color:var(--paper)}
+  .btn.primary:hover{background:var(--pine-2)}
+  .btn.ghost{border-color:var(--ink);color:var(--ink)}
+  .btn svg{width:16px;height:16px}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(244,243,238,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .nav.scrolled{border-bottom-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .logo svg{height:30px;width:auto;display:block}
+  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+  .nav-links a{text-decoration:none;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--pine)}
+  .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+  .lang button{border:0;background:none;font:600 12px var(--sans);color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:var(--ink);color:var(--paper)}
+  .nav .btn{padding:10px 18px;font-size:14px}
+  @media (max-width:920px){.nav-links{display:none}.nav .wrap{gap:14px}.nav .btn{display:none}.lang{margin-left:auto}}
+
+  /* hero */
+  .hero{padding:72px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
+  .hero h1 em{font-style:italic;color:var(--pine)}
+  html[lang=ka] .hero h1 em{font-style:normal}
+  .hero .lead{margin:26px 0 34px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{margin-top:22px;font-size:14px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+  .hero-note span{display:inline-flex;align-items:center;gap:7px}
+  .hero-note span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+  @media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}.stage{max-width:460px;margin:0 auto}}
+
+  /* stage: phone + desk card */
+  .stage{position:relative;height:600px;width:100%}
+  .phone{position:absolute;left:8%;top:0;width:290px;height:590px;border-radius:44px;background:#121614;padding:11px;box-shadow:0 40px 80px -30px rgba(20,54,48,.45),0 2px 0 rgba(255,255,255,.4) inset}
+  .screen{width:100%;height:100%;border-radius:34px;background:#F2F3EF;overflow:hidden;position:relative}
+  .scr-top{background:var(--pine);color:#fff;padding:44px 20px 22px}
+  .scr-top small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .scr-top b{display:block;font:500 25px/1.1 var(--serif);margin-top:8px}
+  html[lang=ka] .scr-top b{font-size:20px;font-weight:600;line-height:1.25}
+  .scr-room{display:inline-block;margin-top:12px;font-size:11px;font-weight:600;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px}
+  .tile{background:#fff;border:1px solid #E3E5E0;border-radius:14px;padding:12px;font-size:12px;font-weight:600;color:var(--ink);min-height:74px;display:flex;flex-direction:column;justify-content:space-between}
+  .tile i{width:24px;height:24px;border-radius:8px;background:var(--mint);display:block;position:relative}
+  .tile i:after{content:"";position:absolute;inset:7px;border:1.6px solid var(--pine);border-radius:3px}
+  .tile.hl{background:var(--pine);color:#fff;border-color:var(--pine)}
+  .tile.hl i{background:rgba(255,255,255,.18)}
+  .tile.hl i:after{border-color:#fff}
+  .scr-row{margin:0 14px;background:#fff;border:1px solid #E3E5E0;border-radius:14px;padding:12px 14px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+  .scr-row b{font-size:12.5px}
+  .pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#E5F2EB;color:#1F7A55}
+  .desk{position:absolute;right:0;top:150px;width:290px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 60px -28px rgba(24,32,29,.35)}
+  .desk-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .live{display:inline-flex;align-items:center;gap:6px;color:#1F7A55}
+  .live:before{content:"";width:7px;height:7px;border-radius:50%;background:#1F7A55;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,122,85,.5)}70%{box-shadow:0 0 0 8px rgba(31,122,85,0)}100%{box-shadow:0 0 0 0 rgba(31,122,85,0)}}
+  .req{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
+  .req:first-of-type{border-top:0}
+  .req b{display:block;font-size:14px}
+  .req span{font-size:12.5px;color:var(--muted)}
+  .req .tag{float:right;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--mint);color:var(--pine)}
+  .req .tag.w{background:#F5EAEE;color:var(--wine)}
+  .rev{position:absolute;left:0;bottom:18px;background:var(--ink);color:var(--paper);border-radius:16px;padding:14px 16px;width:220px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+  .rev small{display:block;font-size:11px;opacity:.6;letter-spacing:.06em;text-transform:uppercase}
+  .rev b{display:block;font:500 30px/1 var(--serif);margin-top:6px}
+  .rev span{font-size:12.5px;opacity:.75}
+  @media (max-width:520px){.stage{height:560px}.phone{left:0;width:262px;height:540px}.desk{width:240px;top:200px;right:-6px}.rev{display:none}}
+
+  /* sections */
+  section{padding:110px 0}
+  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+  .sec-head .eyebrow{margin-bottom:18px}
+  .sec-head p{color:var(--ink-2);font-size:18px;max-width:32em}
+  @media (max-width:860px){.sec-head{grid-template-columns:minmax(0,1fr);gap:18px}section{padding:80px 0}}
+  .rule{border:0;border-top:1px solid var(--line);margin:0}
+
+  /* problem */
+  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+  .pain{padding:28px 28px 8px 0}
+  .pain + .pain{padding-left:28px;border-left:1px solid var(--line)}
+  .pain .n{font:500 15px var(--serif);color:var(--brass);font-style:italic}
+  .pain h3{margin:14px 0 10px}
+  .pain p{color:var(--ink-2);font-size:16px}
+  @media (max-width:860px){.pains{grid-template-columns:minmax(0,1fr)}.pain,.pain + .pain{padding:24px 0;border-left:0;border-top:1px solid var(--line)}}
+
+  /* how */
+  .how{background:var(--pine);color:var(--paper)}
+  .how h2,.how h3{color:var(--paper)}
+  .how .eyebrow{color:#B9D2C9}
+  .how .sec-head p{color:#CFDDD8}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{border:1px solid rgba(244,243,238,.18);border-radius:22px;padding:30px;background:rgba(255,255,255,.03)}
+  .step .k{font:500 64px/1 var(--serif);color:var(--brass)}
+  .step h3{margin:22px 0 10px}
+  .step p{color:#CFDDD8;font-size:16px}
+  @media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+  /* features */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .feat{background:var(--paper);padding:32px 30px 34px}
+  .feat svg{width:28px;height:28px;color:var(--pine)}
+  .feat h3{margin:20px 0 10px;font-size:23px}
+  html[lang=ka] .feat h3{font-size:19px}
+  .feat p{color:var(--ink-2);font-size:15.5px}
+  .feat.dark{background:var(--ink);color:var(--paper)}
+  .feat.dark h3{color:var(--paper)} .feat.dark p{color:#C8CEC9} .feat.dark svg{color:var(--brass)}
+  @media (max-width:980px){.feats{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.feats{grid-template-columns:minmax(0,1fr)}}
+
+  /* revenue */
+  .money{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .ledger{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
+  .ledger-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px dashed var(--line)}
+  .ledger-row:first-child{border-top:0;padding-top:0}
+  .ledger-row b{font-size:16px}
+  .ledger-row span{font-size:14px;color:var(--muted)}
+  .ledger-row em{font:italic 500 22px var(--serif);color:var(--pine);text-align:right}
+  .points{display:grid;gap:18px;margin-top:30px}
+  .points div{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:16.5px;color:var(--ink-2)}
+  .points div:before{content:"";width:22px;height:22px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231F4B43' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:3px}
+  @media (max-width:900px){.money{grid-template-columns:minmax(0,1fr)}}
+
+  /* integrations */
+  .ints{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  .int{border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;display:inline-flex;gap:10px;align-items:center}
+  .int small{font-weight:500;color:var(--muted);font-size:13px}
+
+  /* quote band */
+  .band{background:var(--paper-2);padding:96px 0}
+  .band blockquote{margin:0;font:italic 500 clamp(28px,3.6vw,46px)/1.18 var(--serif);max-width:24em;color:var(--ink)}
+  html[lang=ka] .band blockquote{font-style:normal;font-size:clamp(24px,2.8vw,34px);line-height:1.35}
+  .band cite{display:block;margin-top:22px;font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-style:normal}
+
+  /* faq */
+  .faq{max-width:820px}
+  details{border-top:1px solid var(--line);padding:22px 0}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;font:500 23px/1.3 var(--serif);display:flex;justify-content:space-between;gap:20px}
+  html[lang=ka] summary{font-size:19px;font-weight:600}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font:300 28px/1 var(--sans);color:var(--pine);transition:transform .2s}
+  details[open] summary:after{transform:rotate(45deg)}
+  details p{margin-top:12px;color:var(--ink-2);font-size:16.5px;max-width:42em}
+
+  /* final cta */
+  .final{background:var(--ink);color:var(--paper);border-radius:32px;padding:72px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;position:relative;overflow:hidden}
+  .final h2{color:var(--paper)}
+  .final p{color:#C8CEC9;margin-top:18px;font-size:18px}
+  .final .btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .final .btn.primary{background:var(--paper);color:var(--ink)}
+  .final .btn.ghost{border-color:rgba(244,243,238,.4);color:var(--paper)}
+  .final svg.corner{position:absolute;right:-40px;top:-40px;width:240px;opacity:.12}
+  @media (max-width:860px){.final{grid-template-columns:1fr;padding:48px 28px}}
+
+  footer{padding:56px 0 48px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  footer a{text-decoration:none} footer a:hover{color:var(--pine)}
+  .foot-links{display:flex;gap:22px}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.live:before{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Carpers">
+      <svg viewBox="0 0 168 40" role="img" aria-hidden="true"><g fill="none" stroke="#1F4B43" stroke-width="2.6" stroke-linecap="round"><path d="M2 12V2h10M156 2h10v10M166 28v10h-10M12 38H2V28"/></g><text x="84" y="27.5" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="-.3" fill="#18201D">carpers</text></svg>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how" data-i="nav_how">How it works</a>
+      <a href="#features" data-i="nav_feat">Features</a>
+      <a href="#revenue" data-i="nav_rev">Revenue</a>
+      <a href="#faq" data-i="nav_faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" class="on">EN</button><button data-lang="ka">KA</button><button data-lang="ru">RU</button>
+    </div>
+    <a class="btn primary js-contact" href="#contact" data-i="cta_demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="eyebrow" data-i="hero_eye">Guest assistant for hotels</div>
+        <h1 style="margin-top:20px" data-i="hero_h" data-html>Every room, a quiet line to <em>your team</em>.</h1>
+        <p class="lead" data-i="hero_p">Guests scan the QR in their room and ask, order or book in a few taps. The right person on your team sees it at once. No app to download, no new hardware to install.</p>
+        <div class="hero-cta">
+          <a class="btn primary js-contact" href="#contact" data-i="cta_demo">Book a demo</a>
+          <a class="btn ghost" href="#how" data-i="cta_how">See how it works</a>
+        </div>
+        <div class="hero-note"><span data-i="note1">Live in a day</span><span data-i="note2">English, Georgian, Russian</span><span data-i="note3">Works with your POS and PMS</span></div>
+      </div>
+      <div class="stage reveal" aria-hidden="true">
+        <div class="phone"><div class="screen">
+          <div class="scr-top"><small data-i="m_hotel">Hotel Gudauri</small><b data-i="m_hello">Good evening. How can we help?</b><span class="scr-room" data-i="m_room">Room 208</span></div>
+          <div class="tiles">
+            <div class="tile hl"><i></i><span data-i="m_t1">Room service</span></div>
+            <div class="tile"><i></i><span data-i="m_t2">Late checkout</span></div>
+            <div class="tile"><i></i><span data-i="m_t3">Spa booking</span></div>
+            <div class="tile"><i></i><span data-i="m_t4">Report a problem</span></div>
+          </div>
+          <div class="scr-row"><div><b data-i="m_order">Hummus, Tea</b><br><span style="color:#6B726E" data-i="m_order_s">To the restaurant</span></div><span class="pill" data-i="m_accepted">Accepted</span></div>
+        </div></div>
+        <div class="desk">
+          <div class="desk-h"><span data-i="d_title">Reception</span><span class="live" data-i="d_live">Live</span></div>
+          <div class="req" style="margin-top:14px"><span class="tag" data-i="d_tag1">New</span><b data-i="d_r1">Room 312 · Extra towels</b><span data-i="d_r1s">Housekeeping · just now</span></div>
+          <div class="req"><span class="tag w" data-i="d_tag2">+ ₾40</span><b data-i="d_r2">Room 105 · Late checkout 14:00</b><span data-i="d_r2s">Confirm in one tap</span></div>
+          <div class="req"><span class="tag" data-i="d_tag3">POS</span><b data-i="d_r3">Room 208 · Room service</b><span data-i="d_r3s">Sent to the restaurant terminal</span></div>
+        </div>
+        <div class="rev"><small data-i="r_t">Guest rating</small><b>4.8</b><span data-i="r_s">from in-room feedback</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:60px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow" data-i="p_eye">The everyday problem</div><h2 data-i="p_h">Good service gets lost between the room and the front desk.</h2></div>
+        <p data-i="p_p">Guests do not like to call. Requests arrive by phone, by messenger or not at all. And the things they would gladly pay for are never offered at the right moment.</p>
+      </div>
+      <div class="pains reveal">
+        <div class="pain"><div class="n">i.</div><h3 data-i="p1_h">Missed requests</h3><p data-i="p1_p">A note on a desk, a call during check-in rush. The guest waits, and only says so in the review.</p></div>
+        <div class="pain"><div class="n">ii.</div><h3 data-i="p2_h">Busy phone lines</h3><p data-i="p2_p">Reception repeats the Wi-Fi password and breakfast hours fifty times a day instead of hosting.</p></div>
+        <div class="pain"><div class="n">iii.</div><h3 data-i="p3_h">Revenue left on the table</h3><p data-i="p3_p">Late checkout, an extra night, the spa, a dinner. Guests want them, but nobody asks at the right time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow" data-i="h_eye">How it works</div><h2 data-i="h_h">Three steps for the guest. None for your IT.</h2></div>
+        <p data-i="h_p">Each room gets its own QR code. We set up your services, menus and prices, and your team works from one simple screen.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="k">01</div><h3 data-i="s1_h">Scan</h3><p data-i="s1_p">The guest points the phone camera at the QR in the room. The page opens in the browser, in their language.</p></div>
+        <div class="step reveal"><div class="k">02</div><h3 data-i="s2_h">Ask, order, book</h3><p data-i="s2_p">Towels, a broken kettle, room service, a spa slot, late checkout. Without a call and without an account.</p></div>
+        <div class="step reveal"><div class="k">03</div><h3 data-i="s3_h">Your team handles it</h3><p data-i="s3_p">Reception, housekeeping or the kitchen get it at once. The guest sees the status: received, accepted, done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow" data-i="f_eye">What is inside</div><h2 data-i="f_h">One page for the guest. Everything else behind it.</h2></div>
+        <p data-i="f_p">Turn on only what your hotel offers. Everything is set up from the settings, without developers.</p>
+      </div>
+      <div class="feats reveal">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg><h3 data-i="f1_h">Requests and issues</h3><p data-i="f1_p">Housekeeping, maintenance, reception. Each request goes to the right team, with a photo if needed.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14l-1.2 8H6.2z"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3 data-i="f2_h">Room service to your POS</h3><p data-i="f2_p">The order goes straight to the restaurant terminal. The guest sees when it is accepted and delivered.</p></div>
+        <div class="feat dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><h3 data-i="f3_h">Late checkout and extra nights</h3><p data-i="f3_p">Offered on the evening before and the morning of departure, with your prices. The most natural upsell there is.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><h3 data-i="f4_h">Bookings</h3><p data-i="f4_p">Spa, pool, a table at the restaurant, a jazz evening. Real time slots and capacity, confirmed by your team.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.6-.8z"/></svg><h3 data-i="f5_h">Reviews before they go public</h3><p data-i="f5_p">Guests rate each request and their stay. You see a low score while the guest is still in the hotel.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><h3 data-i="f6_h">Analytics</h3><p data-i="f6_p">Response times, busy hours, what guests order and what it earns. Clear enough to act on every week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="revenue">
+    <div class="wrap money">
+      <div class="reveal">
+        <div class="eyebrow" data-i="m_eye">Revenue</div>
+        <h2 style="margin-top:18px" data-i="m_h">It pays for itself, quietly.</h2>
+        <p class="lead" style="margin-top:22px" data-i="m_p">The right offer, at the right moment, from the guest's own room. No pressure at the desk, no extra staff.</p>
+        <div class="points">
+          <div data-i="m_pt1">Pricing follows your occupancy and the season. In the quiet months you pay less.</div>
+          <div data-i="m_pt2">No setup project, no hardware, no long contract to start.</div>
+          <div data-i="m_pt3">We grow when you grow. That is the whole idea of the partnership.</div>
+        </div>
+      </div>
+      <div class="ledger reveal" aria-label="Example">
+        <div class="ledger-row"><div><b data-i="l1">Late checkout</b><br><span data-i="l1s">Offered on departure morning</span></div><em data-i="l1v">extra revenue</em></div>
+        <div class="ledger-row"><div><b data-i="l2">One more night</b><br><span data-i="l2s">Offered the evening before</span></div><em data-i="l2v">extra revenue</em></div>
+        <div class="ledger-row"><div><b data-i="l3">Room service</b><br><span data-i="l3s">Straight to the kitchen</span></div><em data-i="l3v">more orders</em></div>
+        <div class="ledger-row"><div><b data-i="l4">Spa and partners</b><br><span data-i="l4s">Booked from the room</span></div><em data-i="l4v">fuller slots</em></div>
+        <div class="ledger-row"><div><b data-i="l5">Reception time</b><br><span data-i="l5s">Fewer routine calls</span></div><em data-i="l5v">time back</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:28px">
+        <div><div class="eyebrow" data-i="i_eye">Integrations</div><h2 data-i="i_h">Fits into what you already use.</h2></div>
+        <p data-i="i_p">Rooms and stays come from your PMS, orders go to your POS. Your team does not change its tools.</p>
+      </div>
+      <div class="ints reveal">
+        <span class="int">Poster <small>POS</small></span>
+        <span class="int">Exely <small>PMS</small></span>
+        <span class="int">Oracle Opera <small>PMS</small></span>
+        <span class="int" data-i="i_more">More on request</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap reveal">
+      <blockquote data-i="q">Guests should not have to call to be looked after. They should only have to ask.</blockquote>
+      <cite data-i="q_c">The idea behind Carpers</cite>
+    </div>
+  </div>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:28px"><div><div class="eyebrow" data-i="faq_eye">FAQ</div><h2 data-i="faq_h">Short answers.</h2></div></div>
+      <div class="faq reveal">
+        <details><summary data-i="q1">Do guests need to download an app?</summary><p data-i="a1">No. The QR opens a web page in the phone's browser. No account, no password. We ask for an email only if the guest wants updates.</p></details>
+        <details><summary data-i="q2">How long does it take to start?</summary><p data-i="a2">Usually a day. We add your rooms and services, you print the QR codes, and your team logs in from any computer or tablet.</p></details>
+        <details><summary data-i="q3">Do we need new hardware?</summary><p data-i="a3">No. Reception works in the browser. Room service orders go to the POS terminal you already have.</p></details>
+        <details><summary data-i="q4">Which languages do guests see?</summary><p data-i="a4">English, Georgian and Russian. The page follows the language of the guest's phone, and the guest can switch.</p></details>
+        <details><summary data-i="q5">What does it cost?</summary><p data-i="a5">It depends on the size of the hotel and the season. We prefer a model where we earn when you earn. Write to us and we will make a proposal for your hotel.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:20px">
+    <div class="wrap">
+      <div class="final reveal">
+        <svg class="corner" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 40V8h32M60 8h32v32M92 60v32H60M40 92H8V60" fill="none" stroke="#F4F3EE" stroke-width="5" stroke-linecap="round"/></svg>
+        <div><h2 data-i="c_h">See it in your hotel.</h2><p data-i="c_p">A short call, a live demo on your own phone, and a proposal that fits your season.</p></div>
+        <div class="btns">
+          <a class="btn primary" id="mailBtn" href="mailto:hello@carpers.online" data-i="c_mail">Write to us</a>
+          <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener" data-i="c_wa">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> Carpers · <span data-i="f_city">Tbilisi, Georgia</span></div>
+    <div class="foot-links"><a href="https://app.carpers.online/login.html" data-i="f_login">Hotel login</a><a class="js-mail" href="mailto:hello@carpers.online">hello@carpers.online</a></div>
+  </div>
+</footer>
+
+<script>
+/* ---- Settings: change these two lines ---- */
+const CONTACT_EMAIL = 'gukajincharadze@gmail.com';
+const WHATSAPP = '995571178113';            // e.g. '995555123456' (digits only). Empty = the WhatsApp button is hidden.
+
+const T = {
+  ka: {
+    nav_how:'როგორ მუშაობს', nav_feat:'შესაძლებლობები', nav_rev:'შემოსავალი', nav_faq:'კითხვები', cta_demo:'დემოს მოთხოვნა', cta_how:'როგორ მუშაობს',
+    hero_eye:'სტუმრის ასისტენტი სასტუმროებისთვის', hero_h:'ყველა ოთახიდან <em>პირდაპირი კავშირი</em> თქვენს გუნდთან.',
+    hero_p:'სტუმარი ოთახში QR-ს ასკანერებს და რამდენიმე შეხებით ითხოვს, უკვეთავს ან ჯავშნის. თქვენი გუნდის შესაბამისი წევრი ამას მაშინვე ხედავს. არც აპლიკაციის გადმოწერა, არც ახალი აპარატურა.',
+    note1:'ჩაშვება ერთ დღეში', note2:'ქართული, ინგლისური, რუსული', note3:'მუშაობს თქვენს POS-თან და PMS-თან',
+    m_hotel:'სასტუმრო გუდაური', m_hello:'საღამო მშვიდობისა. რით დაგეხმაროთ?', m_room:'ოთახი 208', m_t1:'ოთახში შეკვეთა', m_t2:'გვიანი გასვლა', m_t3:'სპა', m_t4:'პრობლემის შეტყობინება',
+    m_order:'ჰუმუსი, ჩაი', m_order_s:'რესტორანში', m_accepted:'მიღებულია',
+    d_title:'რეცეფცია', d_live:'ონლაინ', d_tag1:'ახალი', d_r1:'ოთახი 312 · დამატებითი პირსახოცები', d_r1s:'დასუფთავება · ახლახან', d_r2:'ოთახი 105 · გვიანი გასვლა 14:00', d_r2s:'დადასტურება ერთი შეხებით', d_r3:'ოთახი 208 · ოთახში შეკვეთა', d_r3s:'გაიგზავნა რესტორნის ტერმინალზე',
+    r_t:'სტუმრის შეფასება', r_s:'ოთახიდან მიღებული შეფასებები',
+    p_eye:'ყოველდღიური პრობლემა', p_h:'კარგი სერვისი ოთახსა და რეცეფციას შორის იკარგება.', p_p:'სტუმრებს დარეკვა არ უყვართ. მოთხოვნები მოდის ტელეფონით, მესენჯერით ან საერთოდ არ მოდის. ის კი, რაშიც სიამოვნებით გადაიხდიდნენ, სწორ დროს არავინ სთავაზობს.',
+    p1_h:'დაკარგული მოთხოვნები', p1_p:'ჩანაწერი მაგიდაზე, ზარი ჩექინის პიკში. სტუმარი ელოდება და ამას მხოლოდ შეფასებაში წერს.',
+    p2_h:'დაკავებული ტელეფონი', p2_p:'რეცეფცია დღეში ორმოცდაათჯერ იმეორებს Wi-Fi-ს პაროლს და საუზმის საათებს, სტუმრის მასპინძლობის ნაცვლად.',
+    p3_h:'დაკარგული შემოსავალი', p3_p:'გვიანი გასვლა, კიდევ ერთი ღამე, სპა, ვახშამი. სტუმარს უნდა, მაგრამ სწორ მომენტში არავინ ეკითხება.',
+    h_eye:'როგორ მუშაობს', h_h:'სამი ნაბიჯი სტუმრისთვის. არც ერთი თქვენი IT-სთვის.', h_p:'თითოეულ ოთახს თავისი QR კოდი აქვს. ჩვენ ვაწყობთ თქვენს სერვისებს, მენიუს და ფასებს, თქვენი გუნდი კი ერთი მარტივი ეკრანიდან მუშაობს.',
+    s1_h:'დაასკანერე', s1_p:'სტუმარი ოთახის QR-ს ტელეფონის კამერით ასკანერებს. გვერდი ბრაუზერში იხსნება, მის ენაზე.',
+    s2_h:'მოითხოვე, შეუკვეთე, დაჯავშნე', s2_p:'პირსახოცები, გაფუჭებული ჩაიდანი, ოთახში შეკვეთა, სპა, გვიანი გასვლა. ზარის და ანგარიშის გარეშე.',
+    s3_h:'გუნდი აგვარებს', s3_p:'რეცეფცია, დასუფთავება ან სამზარეულო მოთხოვნას მაშინვე იღებს. სტუმარი ხედავს სტატუსს: მიღებულია, მუშავდება, შესრულდა.',
+    f_eye:'რა შედის', f_h:'ერთი გვერდი სტუმრისთვის. ყველაფერი დანარჩენი მის უკან.', f_p:'ჩართეთ მხოლოდ ის, რასაც თქვენი სასტუმრო სთავაზობს. ყველაფერი პარამეტრებიდან იწყობა, დეველოპერების გარეშე.',
+    f1_h:'მოთხოვნები და ხარვეზები', f1_p:'დასუფთავება, ტექნიკური სამსახური, რეცეფცია. ყველა მოთხოვნა შესაბამის გუნდთან მიდის, საჭიროების შემთხვევაში ფოტოთი.',
+    f2_h:'ოთახში შეკვეთა პირდაპირ POS-ზე', f2_p:'შეკვეთა პირდაპირ რესტორნის ტერმინალზე მიდის. სტუმარი ხედავს, როდის მიიღეს და როდის მიიტანეს.',
+    f3_h:'გვიანი გასვლა და დამატებითი ღამე', f3_p:'შეთავაზება ჩნდება გასვლის წინა საღამოს და გასვლის დილას, თქვენი ფასებით. ყველაზე ბუნებრივი დამატებითი გაყიდვა.',
+    f4_h:'ჯავშნები', f4_p:'სპა, აუზი, მაგიდა რესტორანში, ჯაზის საღამო. რეალური დროები და ადგილები, თქვენი გუნდის დადასტურებით.',
+    f5_h:'შეფასებები, სანამ საჯარო გახდება', f5_p:'სტუმარი აფასებს ყოველ მოთხოვნას და ვიზიტს. დაბალ შეფასებას ხედავთ მაშინ, როცა სტუმარი ჯერ კიდევ სასტუმროშია.',
+    f6_h:'ანალიტიკა', f6_p:'რეაგირების დრო, დატვირთული საათები, რას უკვეთავენ და რა შემოსავალი მოაქვს. საკმარისად მარტივი, რომ ყოველ კვირა გამოიყენოთ.',
+    m_eye:'შემოსავალი', m_h:'თავის თავს ჩუმად იხდის.', m_p:'სწორი შეთავაზება, სწორ მომენტში, სტუმრის საკუთარი ოთახიდან. ზეწოლის და დამატებითი თანამშრომლის გარეშე.',
+    m_pt1:'ფასი თქვენს დატვირთვას და სეზონს მიჰყვება. მშვიდ თვეებში ნაკლებს იხდით.', m_pt2:'არც დანერგვის პროექტი, არც აპარატურა, არც გრძელი ხელშეკრულება დასაწყებად.', m_pt3:'ჩვენ ვიზრდებით, როცა თქვენ იზრდებით. პარტნიორობის აზრიც ეს არის.',
+    l1:'გვიანი გასვლა', l1s:'შეთავაზება გასვლის დილას', l1v:'დამატებითი შემოსავალი', l2:'კიდევ ერთი ღამე', l2s:'შეთავაზება წინა საღამოს', l2v:'დამატებითი შემოსავალი',
+    l3:'ოთახში შეკვეთა', l3s:'პირდაპირ სამზარეულოში', l3v:'მეტი შეკვეთა', l4:'სპა და პარტნიორები', l4s:'დაჯავშნა ოთახიდან', l4v:'სავსე დროები', l5:'რეცეფციის დრო', l5s:'ნაკლები რუტინული ზარი', l5v:'დაზოგილი დრო',
+    i_eye:'ინტეგრაციები', i_h:'ერგება იმას, რასაც უკვე იყენებთ.', i_p:'ოთახები და ვიზიტები თქვენი PMS-იდან მოდის, შეკვეთები თქვენს POS-ზე მიდის. გუნდს ინსტრუმენტები არ ეცვლება.', i_more:'სხვა მოთხოვნით',
+    q:'სტუმარს არ უნდა უწევდეს დარეკვა, რომ მასზე იზრუნონ. საკმარისი უნდა იყოს, უბრალოდ თქვას.', q_c:'Carpers-ის იდეა',
+    faq_eye:'კითხვები', faq_h:'მოკლე პასუხები.',
+    q1:'სტუმარს აპლიკაციის გადმოწერა სჭირდება?', a1:'არა. QR ტელეფონის ბრაუზერში ვებ-გვერდს ხსნის. არც ანგარიში, არც პაროლი. ელფოსტას მხოლოდ მაშინ ვითხოვთ, თუ სტუმარს განახლებები სურს.',
+    q2:'რამდენ ხანში შეიძლება დაწყება?', a2:'ჩვეულებრივ ერთ დღეში. ვამატებთ თქვენს ოთახებს და სერვისებს, თქვენ ბეჭდავთ QR კოდებს, გუნდი კი ნებისმიერი კომპიუტერიდან ან პლანშეტიდან შედის.',
+    q3:'ახალი აპარატურა გვჭირდება?', a3:'არა. რეცეფცია ბრაუზერში მუშაობს. ოთახში შეკვეთები იმ POS ტერმინალზე მიდის, რომელიც უკვე გაქვთ.',
+    q4:'რა ენებზე ხედავს სტუმარი?', a4:'ქართულად, ინგლისურად და რუსულად. გვერდი სტუმრის ტელეფონის ენას მიჰყვება, სტუმარს კი შეცვლა შეუძლია.',
+    q5:'რა ღირს?', a5:'დამოკიდებულია სასტუმროს ზომასა და სეზონზე. ჩვენთვის სასურველია მოდელი, სადაც მაშინ ვიშოვით, როცა თქვენ იშოვით. მოგვწერეთ და თქვენს სასტუმროზე მორგებულ შეთავაზებას მოგამზადებთ.',
+    c_h:'ნახეთ თქვენს სასტუმროში.', c_p:'მოკლე ზარი, ცოცხალი დემო თქვენსავე ტელეფონზე და თქვენს სეზონზე მორგებული შეთავაზება.', c_mail:'მოგვწერეთ', c_wa:'WhatsApp',
+    f_city:'თბილისი, საქართველო', f_login:'სასტუმროს შესვლა'
+  },
+  ru: {
+    nav_how:'Как это работает', nav_feat:'Возможности', nav_rev:'Доход', nav_faq:'Вопросы', cta_demo:'Запросить демо', cta_how:'Как это работает',
+    hero_eye:'Ассистент гостя для отелей', hero_h:'Из каждого номера, <em>прямая связь</em> с вашей командой.',
+    hero_p:'Гость сканирует QR-код в номере и в пару касаний просит, заказывает или бронирует. Нужный сотрудник видит это сразу. Без приложения и без нового оборудования.',
+    note1:'Запуск за один день', note2:'Русский, английский, грузинский', note3:'Работает с вашими POS и PMS',
+    m_hotel:'Отель Гудаури', m_hello:'Добрый вечер. Чем помочь?', m_room:'Номер 208', m_t1:'Заказ в номер', m_t2:'Поздний выезд', m_t3:'Спа', m_t4:'Сообщить о проблеме',
+    m_order:'Хумус, чай', m_order_s:'В ресторан', m_accepted:'Принят',
+    d_title:'Ресепшен', d_live:'Онлайн', d_tag1:'Новый', d_r1:'Номер 312 · Ещё полотенца', d_r1s:'Хаускипинг · только что', d_r2:'Номер 105 · Поздний выезд 14:00', d_r2s:'Подтвердить в одно касание', d_r3:'Номер 208 · Заказ в номер', d_r3s:'Отправлен на терминал ресторана',
+    r_t:'Оценка гостей', r_s:'по отзывам из номеров',
+    p_eye:'Каждодневная проблема', p_h:'Хороший сервис теряется между номером и ресепшеном.', p_p:'Гости не любят звонить. Просьбы приходят по телефону, в мессенджер или не приходят вовсе. А то, за что гости охотно заплатили бы, никто не предлагает вовремя.',
+    p1_h:'Потерянные просьбы', p1_p:'Записка на стойке, звонок в разгар заезда. Гость ждёт и пишет об этом только в отзыве.',
+    p2_h:'Занятый телефон', p2_p:'Ресепшен пятьдесят раз в день повторяет пароль от Wi-Fi и часы завтрака вместо того, чтобы заботиться о гостях.',
+    p3_h:'Упущенный доход', p3_p:'Поздний выезд, ещё одна ночь, спа, ужин. Гости хотят этого, но никто не спрашивает в нужный момент.',
+    h_eye:'Как это работает', h_h:'Три шага для гостя. Ни одного для вашего IT.', h_p:'У каждого номера свой QR-код. Мы настраиваем ваши услуги, меню и цены, а команда работает с одного простого экрана.',
+    s1_h:'Сканировать', s1_p:'Гость наводит камеру телефона на QR-код в номере. Страница открывается в браузере, на его языке.',
+    s2_h:'Попросить, заказать, забронировать', s2_p:'Полотенца, сломанный чайник, заказ в номер, спа, поздний выезд. Без звонка и без аккаунта.',
+    s3_h:'Команда выполняет', s3_p:'Ресепшен, хаускипинг или кухня получают запрос сразу. Гость видит статус: получено, принято, выполнено.',
+    f_eye:'Что внутри', f_h:'Одна страница для гостя. Всё остальное за ней.', f_p:'Включайте только то, что предлагает ваш отель. Всё настраивается в настройках, без разработчиков.',
+    f1_h:'Просьбы и неполадки', f1_p:'Хаускипинг, техслужба, ресепшен. Каждая просьба идёт нужной службе, при необходимости с фото.',
+    f2_h:'Заказ в номер прямо в POS', f2_p:'Заказ сразу попадает на терминал ресторана. Гость видит, когда его приняли и доставили.',
+    f3_h:'Поздний выезд и дополнительные ночи', f3_p:'Предложение появляется вечером накануне и утром в день выезда, по вашим ценам. Самая естественная допродажа.',
+    f4_h:'Бронирования', f4_p:'Спа, бассейн, столик в ресторане, джазовый вечер. Реальные слоты и вместимость, с подтверждением вашей команды.',
+    f5_h:'Отзывы до того, как они станут публичными', f5_p:'Гости оценивают каждую просьбу и проживание. Низкую оценку вы видите, пока гость ещё в отеле.',
+    f6_h:'Аналитика', f6_p:'Скорость реакции, пиковые часы, что заказывают и сколько это приносит. Достаточно просто, чтобы пользоваться каждую неделю.',
+    m_eye:'Доход', m_h:'Окупается сама, без лишнего шума.', m_p:'Правильное предложение, в правильный момент, из номера самого гостя. Без давления на стойке и без лишнего персонала.',
+    m_pt1:'Цена следует за загрузкой и сезоном. В тихие месяцы вы платите меньше.', m_pt2:'Никакого проекта внедрения, оборудования и долгого контракта для старта.', m_pt3:'Мы растём, когда растёте вы. В этом и смысл партнёрства.',
+    l1:'Поздний выезд', l1s:'Предложение утром в день выезда', l1v:'доп. доход', l2:'Ещё одна ночь', l2s:'Предложение накануне вечером', l2v:'доп. доход',
+    l3:'Заказ в номер', l3s:'Прямо на кухню', l3v:'больше заказов', l4:'Спа и партнёры', l4s:'Бронь из номера', l4v:'заполненные слоты', l5:'Время ресепшена', l5s:'Меньше рутинных звонков', l5v:'сэкономленное время',
+    i_eye:'Интеграции', i_h:'Встраивается в то, чем вы уже пользуетесь.', i_p:'Номера и проживания приходят из вашей PMS, заказы уходят в вашу POS. Команде не нужно менять инструменты.', i_more:'Другие по запросу',
+    q:'Гостю не нужно звонить, чтобы о нём позаботились. Достаточно просто попросить.', q_c:'Идея Carpers',
+    faq_eye:'Вопросы', faq_h:'Короткие ответы.',
+    q1:'Гостю нужно скачивать приложение?', a1:'Нет. QR-код открывает веб-страницу в браузере телефона. Без аккаунта и пароля. Email мы просим, только если гость хочет получать обновления.',
+    q2:'Сколько времени занимает запуск?', a2:'Обычно один день. Мы добавляем ваши номера и услуги, вы печатаете QR-коды, а команда входит с любого компьютера или планшета.',
+    q3:'Нужно ли новое оборудование?', a3:'Нет. Ресепшен работает в браузере. Заказы в номер уходят на POS-терминал, который у вас уже есть.',
+    q4:'На каких языках видит гость?', a4:'На русском, английском и грузинском. Страница следует языку телефона гостя, и гость может его сменить.',
+    q5:'Сколько это стоит?', a5:'Зависит от размера отеля и сезона. Нам ближе модель, в которой мы зарабатываем, когда зарабатываете вы. Напишите нам, и мы подготовим предложение для вашего отеля.',
+    c_h:'Посмотрите в своём отеле.', c_p:'Короткий звонок, живое демо на вашем телефоне и предложение под ваш сезон.', c_mail:'Написать нам', c_wa:'WhatsApp',
+    f_city:'Тбилиси, Грузия', f_login:'Вход для отеля'
+  }
+};
+
+(function () {
+  const LANGS = ['en', 'ka', 'ru'];
+  const nodes = Array.from(document.querySelectorAll('[data-i]'));
+  const EN = {}; nodes.forEach(n => { EN[n.dataset.i] = n.hasAttribute('data-html') ? n.innerHTML : n.textContent; });
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  function setLang(l) {
+    if (!LANGS.includes(l)) l = 'en';
+    document.documentElement.lang = l;
+    nodes.forEach(n => { const k = n.dataset.i, v = l === 'en' ? EN[k] : (T[l] && T[l][k]) || EN[k]; if (n.hasAttribute('data-html')) n.innerHTML = v; else n.textContent = v; });
+    document.querySelectorAll('[data-lang]').forEach(b => { b.classList.toggle('on', b.dataset.lang === l); b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    store.set('carpers.site.lang', l);
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  const q = new URLSearchParams(location.search).get('lang');
+  setLang(q || store.get('carpers.site.lang') || 'en');   // English by default
+
+  document.querySelectorAll('#mailBtn, .js-mail').forEach(a => { a.href = 'mailto:' + CONTACT_EMAIL; if (a.classList.contains('js-mail')) a.textContent = CONTACT_EMAIL; });
+  const wa = document.getElementById('waBtn');
+  if (WHATSAPP) wa.href = 'https://wa.me/' + WHATSAPP.replace(/\D/g, ''); else wa.remove();
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
