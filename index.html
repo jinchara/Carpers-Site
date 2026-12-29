@@ -192,8 +192,13 @@
   .final .btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
   .final .btn.primary{background:var(--paper);color:var(--ink)}
   .final .btn.ghost{border-color:rgba(244,243,238,.4);color:var(--paper)}
-  .final svg.corner{position:absolute;right:-40px;top:-40px;width:240px;opacity:.12}
-  @media (max-width:860px){.final{grid-template-columns:1fr;padding:48px 28px}}
+  .mailbox{display:flex;flex-wrap:wrap;align-items:center;gap:14px;max-width:100%;font-size:21px;font-weight:600;margin-bottom:6px}
+  .mailbox span{white-space:nowrap;user-select:all}
+  .mailbox button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,243,238,.4);background:none;color:var(--paper);font:600 14px var(--sans);cursor:pointer}
+  .mailbox button:hover{background:rgba(244,243,238,.12)}
+  .final .btns{position:relative;z-index:1}
+  .final svg.corner{pointer-events:none;position:absolute;right:-40px;top:-40px;width:240px;opacity:.12}
+  @media (max-width:860px){.final{grid-template-columns:1fr;padding:48px 28px}.final svg.corner{width:120px;right:-24px;top:-24px}}
 
   footer{padding:56px 0 48px;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
@@ -370,7 +375,9 @@
         <svg class="corner" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 40V8h32M60 8h32v32M92 60v32H60M40 92H8V60" fill="none" stroke="#F4F3EE" stroke-width="5" stroke-linecap="round"/></svg>
         <div><h2 data-i="c_h">See it in your hotel.</h2><p data-i="c_p">A short call, a live demo on your own phone, and a proposal that fits your season.</p></div>
         <div class="btns">
-          <a class="btn primary" id="mailBtn" href="mailto:hello@carpers.online" data-i="c_mail">Write to us</a>
+          <div class="mailbox"><span class="js-mailtext" id="mailText"></span><button type="button" id="copyBtn" data-i="c_copy" aria-live="polite">Copy</button></div>
+          <a class="btn primary" id="gmailBtn" href="#contact" target="_blank" rel="noopener" data-i="c_gmail">Write in Gmail</a>
+          <a class="btn ghost" id="mailBtn" href="#contact" data-i="c_app">Other mail app</a>
           <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener" data-i="c_wa">WhatsApp</a>
         </div>
       </div>
@@ -381,7 +388,7 @@
 <footer>
   <div class="wrap">
     <div>© <span id="yr">2026</span> Carpers · <span data-i="f_city">Tbilisi, Georgia</span></div>
-    <div class="foot-links"><a href="https://app.carpers.online/login.html" data-i="f_login">Hotel login</a><a class="js-mail" href="mailto:hello@carpers.online">hello@carpers.online</a></div>
+    <div class="foot-links"><a href="https://app.carpers.online/login.html" data-i="f_login">Hotel login</a><a class="js-mailtext" href="#contact"></a></div>
   </div>
 </footer>
 
@@ -427,7 +434,7 @@ const T = {
     q3:'ახალი აპარატურა გვჭირდება?', a3:'არა. რეცეფცია ბრაუზერში მუშაობს. ოთახში შეკვეთები იმ POS ტერმინალზე მიდის, რომელიც უკვე გაქვთ.',
     q4:'რა ენებზე ხედავს სტუმარი?', a4:'ქართულად, ინგლისურად და რუსულად. გვერდი სტუმრის ტელეფონის ენას მიჰყვება, სტუმარს კი შეცვლა შეუძლია.',
     q5:'რა ღირს?', a5:'დამოკიდებულია სასტუმროს ზომასა და სეზონზე. ჩვენთვის სასურველია მოდელი, სადაც მაშინ ვიშოვით, როცა თქვენ იშოვით. მოგვწერეთ და თქვენს სასტუმროზე მორგებულ შეთავაზებას მოგამზადებთ.',
-    c_h:'ნახეთ თქვენს სასტუმროში.', c_p:'მოკლე ზარი, ცოცხალი დემო თქვენსავე ტელეფონზე და თქვენს სეზონზე მორგებული შეთავაზება.', c_mail:'მოგვწერეთ', c_wa:'WhatsApp',
+    c_h:'ნახეთ თქვენს სასტუმროში.', c_p:'მოკლე ზარი, ცოცხალი დემო თქვენსავე ტელეფონზე და თქვენს სეზონზე მორგებული შეთავაზება.', c_copy:'კოპირება', c_copied:'დაკოპირდა', c_gmail:'მოგვწერეთ Gmail-ით', c_app:'სხვა საფოსტო აპი', c_subj:'Carpers-ის დემო', c_wa:'WhatsApp',
     f_city:'თბილისი, საქართველო', f_login:'სასტუმროს შესვლა'
   },
   ru: {
@@ -466,7 +473,7 @@ const T = {
     q3:'Нужно ли новое оборудование?', a3:'Нет. Ресепшен работает в браузере. Заказы в номер уходят на POS-терминал, который у вас уже есть.',
     q4:'На каких языках видит гость?', a4:'На русском, английском и грузинском. Страница следует языку телефона гостя, и гость может его сменить.',
     q5:'Сколько это стоит?', a5:'Зависит от размера отеля и сезона. Нам ближе модель, в которой мы зарабатываем, когда зарабатываете вы. Напишите нам, и мы подготовим предложение для вашего отеля.',
-    c_h:'Посмотрите в своём отеле.', c_p:'Короткий звонок, живое демо на вашем телефоне и предложение под ваш сезон.', c_mail:'Написать нам', c_wa:'WhatsApp',
+    c_h:'Посмотрите в своём отеле.', c_p:'Короткий звонок, живое демо на вашем телефоне и предложение под ваш сезон.', c_copy:'Копировать', c_copied:'Скопировано', c_gmail:'Написать в Gmail', c_app:'Другое почтовое приложение', c_subj:'Демо Carpers', c_wa:'WhatsApp',
     f_city:'Тбилиси, Грузия', f_login:'Вход для отеля'
   }
 };
@@ -476,18 +483,35 @@ const T = {
   const nodes = Array.from(document.querySelectorAll('[data-i]'));
   const EN = {}; nodes.forEach(n => { EN[n.dataset.i] = n.hasAttribute('data-html') ? n.innerHTML : n.textContent; });
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const tr = (k, en) => { const l = document.documentElement.lang; return (T[l] && T[l][k]) || en; };
+  function mailLinks() {
+    const to = encodeURIComponent(CONTACT_EMAIL), su = encodeURIComponent(tr('c_subj', 'Carpers demo'));
+    document.getElementById('gmailBtn').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su;
+    document.getElementById('mailBtn').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + su;
+  }
   function setLang(l) {
     if (!LANGS.includes(l)) l = 'en';
     document.documentElement.lang = l;
     nodes.forEach(n => { const k = n.dataset.i, v = l === 'en' ? EN[k] : (T[l] && T[l][k]) || EN[k]; if (n.hasAttribute('data-html')) n.innerHTML = v; else n.textContent = v; });
     document.querySelectorAll('[data-lang]').forEach(b => { b.classList.toggle('on', b.dataset.lang === l); b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    mailLinks();
     store.set('carpers.site.lang', l);
   }
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   const q = new URLSearchParams(location.search).get('lang');
   setLang(q || store.get('carpers.site.lang') || 'en');   // English by default
 
-  document.querySelectorAll('#mailBtn, .js-mail').forEach(a => { a.href = 'mailto:' + CONTACT_EMAIL; if (a.classList.contains('js-mail')) a.textContent = CONTACT_EMAIL; });
+document.querySelectorAll('.js-mailtext').forEach(n => { n.textContent = CONTACT_EMAIL; });
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('mailText'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+    }
+    if (ok) { copyBtn.textContent = tr('c_copied', 'Copied'); setTimeout(() => { copyBtn.textContent = tr('c_copy', 'Copy'); }, 1800); }
+  });
   const wa = document.getElementById('waBtn');
   if (WHATSAPP) wa.href = 'https://wa.me/' + WHATSAPP.replace(/\D/g, ''); else wa.remove();
   document.getElementById('yr').textContent = new Date().getFullYear();
